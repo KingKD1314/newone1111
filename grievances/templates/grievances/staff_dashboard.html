@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Staff Management Dashboard - EduResolve</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="bg-primary rounded-lg p-2 text-white">
+                        <span class="material-symbols-outlined">account_balance</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold leading-none tracking-tight">EduResolve</h1>
+                        <p class="text-xs text-slate-500 font-medium">Staff Portal</p>
+                    </div>
+                </div>
+                <nav class="space-y-1">
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold"
+                        href="{% url 'staff_dashboard' %}">
+                        <span class="material-symbols-outlined">grid_view</span>
+                        <span class="text-sm">Dashboard</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'staff_dashboard' %}">
+                        <span class="material-symbols-outlined">move_to_inbox</span>
+                        <span class="text-sm">Grievances</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'staff_dashboard' %}">
+                        <span class="material-symbols-outlined">badge</span>
+                        <span class="text-sm">Staff Directory</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'staff_dashboard' %}">
+                        <span class="material-symbols-outlined">bar_chart</span>
+                        <span class="text-sm">Analytics</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'staff_dashboard' %}">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span class="text-sm">Settings</span>
+                    </a>
+                    <a class="flex items-center mt-6 gap-3 px-3 py-2.5 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+                        href="{% url 'landing' %}">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="text-sm">Sign Out</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-6 border-t border-slate-200 dark:border-slate-800">
+                <button
+                    class="w-full py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors shadow-sm">
+                    New Case
+                </button>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Header -->
+            <header
+                class="h-16 flex-shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8">
+                <div class="flex items-center flex-1 max-w-xl">
+                    <div class="relative w-full group">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                        <input
+                            class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 text-sm focus:ring-2 focus:ring-primary transition-all"
+                            placeholder="Search grievances, staff or students..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                    </button>
+                    <button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+                        <span class="material-symbols-outlined">chat_bubble</span>
+                    </button>
+                    <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+                    <div
+                        class="flex items-center gap-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 p-1.5 rounded-lg transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-slate-200"
+                            data-alt="User profile picture of an administrator"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASQB-C0Cc5yuG6FSzQB7OY679FQG10f00BmJZjg0UEustXst6opNTiqfLpdm72DC2B376jSLqaBu-bJs7GwKuLpwSNLORUxhi8yIWmnJihjEr4RLQMNFiFfbEF-3-wSKFJNNJtBXEbqFWfTKSuUhfpLjmutsnFMXlr7_bzpzniHaz-WNp1pOX2kLp5rIHdK8WJWaWgw1p_Ut4KjTN0qj_yntSPeaO9E2oqeH0p48Qoud3miL9Tq0_5B2UM0Ryj7YnmrnS8_2op_g'); background-size: cover;">
+                        </div>
+                        <div class="hidden lg:block">
+                            <p class="text-sm font-bold leading-none">James Wilson</p>
+                            <p class="text-[10px] text-slate-500 font-medium">Head Administrator</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Dashboard Content -->
+            <main class="flex-1 overflow-y-auto p-8 space-y-8 bg-background-light dark:bg-background-dark">
+                <!-- Welcome Section -->
+                <div>
+                    <h2 class="text-3xl font-black tracking-tight">Staff Overview</h2>
+                    <p class="text-slate-500 font-medium mt-1">Good morning, James. Here's what's happening today.</p>
+                </div>
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider">Total Active Cases
+                            </p>
+                            <span class="material-symbols-outlined text-primary">analytics</span>
+                        </div>
+                        <p class="text-3xl font-black mt-2">1,284</p>
+                        <div class="mt-2 flex items-center gap-1 text-emerald-600 text-sm font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+12.5%</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider">Urgent Pending</p>
+                            <span class="material-symbols-outlined text-red-500">priority_high</span>
+                        </div>
+                        <p class="text-3xl font-black mt-2">42</p>
+                        <div class="mt-2 flex items-center gap-1 text-red-600 text-sm font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+4 cases</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider">Resolved Today</p>
+                            <span class="material-symbols-outlined text-emerald-500">check_circle</span>
+                        </div>
+                        <p class="text-3xl font-black mt-2">118</p>
+                        <div class="mt-2 flex items-center gap-1 text-emerald-600 text-sm font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+18%</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider">Avg Resolution</p>
+                            <span class="material-symbols-outlined text-orange-500">timer</span>
+                        </div>
+                        <p class="text-3xl font-black mt-2">2.4 days</p>
+                        <div class="mt-2 flex items-center gap-1 text-emerald-600 text-sm font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_down</span>
+                            <span>-10% time</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Visualization and To-Do Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Grievance Trends Chart Mockup -->
+                    <div
+                        class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-8">
+                            <div>
+                                <h3 class="text-lg font-bold">Grievance Trends</h3>
+                                <p class="text-sm text-slate-500">Monthly submission volume by category</p>
+                            </div>
+                            <select
+                                class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium focus:ring-primary">
+                                <option>Last 6 Months</option>
+                                <option>Last 12 Months</option>
+                            </select>
+                        </div>
+                        <!-- Simple CSS Chart Bars -->
+                        <div class="flex items-end justify-between h-64 px-4 gap-4">
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-primary/20 rounded-t-lg h-[40%]"></div>
+                                <span class="text-[10px] text-slate-400 font-bold">JAN</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-primary/40 rounded-t-lg h-[60%]"></div>
+                                <span class="text-[10px] text-slate-400 font-bold">FEB</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-primary/30 rounded-t-lg h-[50%]"></div>
+                                <span class="text-[10px] text-slate-400 font-bold">MAR</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-primary/70 rounded-t-lg h-[80%]"></div>
+                                <span class="text-[10px] text-slate-400 font-bold">APR</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-primary/50 rounded-t-lg h-[65%]"></div>
+                                <span class="text-[10px] text-slate-400 font-bold">MAY</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-primary rounded-t-lg h-[95%]"></div>
+                                <span class="text-[10px] text-slate-400 font-bold">JUN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Urgent To-Do List -->
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold">Urgent Tasks</h3>
+                            <span
+                                class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-[10px] font-black uppercase">To-Do</span>
+                        </div>
+                        <div class="space-y-4 flex-1">
+                            <div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border-l-4 border-red-500">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="text-sm font-bold">Hostel Water Leakage</h4>
+                                    <span class="text-[10px] font-medium text-slate-400">2h ago</span>
+                                </div>
+                                <p class="text-xs text-slate-500 line-clamp-1">Room 402 reported major flooding in
+                                    corridor.</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <button class="text-[10px] font-bold text-primary hover:underline">Assign
+                                        Staff</button>
+                                    <button
+                                        class="text-[10px] font-bold text-slate-400 hover:text-slate-600">Dismiss</button>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border-l-4 border-orange-500">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="text-sm font-bold">Exam Results Dispute</h4>
+                                    <span class="text-[10px] font-medium text-slate-400">5h ago</span>
+                                </div>
+                                <p class="text-xs text-slate-500 line-clamp-1">Final year student claiming marking
+                                    error.</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <button class="text-[10px] font-bold text-primary hover:underline">Review
+                                        Details</button>
+                                    <button
+                                        class="text-[10px] font-bold text-slate-400 hover:text-slate-600">Dismiss</button>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border-l-4 border-blue-500">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="text-sm font-bold">WiFi Outage Block B</h4>
+                                    <span class="text-[10px] font-medium text-slate-400">1d ago</span>
+                                </div>
+                                <p class="text-xs text-slate-500 line-clamp-1">Technical team needs verification
+                                    signature.</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <button
+                                        class="text-[10px] font-bold text-primary hover:underline">Authorize</button>
+                                    <button
+                                        class="text-[10px] font-bold text-slate-400 hover:text-slate-600">Dismiss</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full mt-4 text-sm font-bold text-primary text-center py-2 hover:bg-primary/5 rounded-lg transition-colors">
+                            View All Tasks
+                        </button>
+                    </div>
+                </div>
+                <!-- Recent Activity Feed -->
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-lg font-bold mb-6">Recent Activity Feed</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">description</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">
+                                    <span class="font-bold text-slate-900 dark:text-slate-100">Marcus Sterling</span>
+                                    filed a new grievance for
+                                    <span class="text-primary font-bold italic">Facilities Management</span>
+                                </p>
+                                <p class="text-xs text-slate-400 mt-1">Today at 11:42 AM • GR-9082</p>
+                            </div>
+                            <button
+                                class="px-3 py-1.5 text-xs font-bold border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">
+                                View Case
+                            </button>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+                                <span class="material-symbols-outlined">task_alt</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">
+                                    <span class="font-bold text-slate-900 dark:text-slate-100">Sarah Jenkins</span>
+                                    resolved grievance
+                                    <span class="text-primary font-bold italic">GR-8991</span> regarding Library Access
+                                </p>
+                                <p class="text-xs text-slate-400 mt-1">Today at 09:15 AM • 14 hours resolution time</p>
+                            </div>
+                            <button
+                                class="px-3 py-1.5 text-xs font-bold border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">
+                                Feedback
+                            </button>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+                                <span class="material-symbols-outlined">group_add</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">
+                                    <span class="font-bold text-slate-900 dark:text-slate-100">System
+                                        Notification:</span> 4 new staff members joined the
+                                    <span class="text-primary font-bold italic">IT Response Team</span>
+                                </p>
+                                <p class="text-xs text-slate-400 mt-1">Yesterday at 04:30 PM • Welcome onboard!</p>
+                            </div>
+                            <button
+                                class="px-3 py-1.5 text-xs font-bold border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">
+                                Manage Team
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Dashboard - My Complaints</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 px-4 md:px-10 backdrop-blur-md">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">EduGrievance</h2>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex items-center">
+<div class="relative w-64 lg:w-96">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full rounded-lg border-none bg-primary/5 py-2 pl-10 pr-3 text-sm focus:ring-2 focus:ring-primary dark:bg-primary/10" placeholder="Search complaints..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20">
+<img class="h-full w-full object-cover" data-alt="Student profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA56MHCBF1xx7s-r6tJshxOdwdkATaS1rDMwbZhG5K2EfeCQm5YUa28doL2t7i1N4UbfMi80NLhg6H4ba5QEAkmEVMNy9wouwUoVAbvdX-tQMJAWIVL0cg-TRM2SDT4OVGaprDrETxzTN9RMMKXnVFi-6p5rrUBHlAGMSewRYaea1ayS41UCluXfXR4gE0G56s1SLasfTLTpfoiFbFBZ6YO70FIGFgKrDg_GH2RHeQknFDc-4nY9Qo3PCL1f0Msbu52nPgUQmi9zA"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- Sidebar Navigation -->
+<aside class="hidden w-64 flex-col border-r border-primary/10 bg-white dark:bg-background-dark p-6 md:flex">
+<div class="mb-8">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Student Portal</h3>
+<p class="mt-1 text-sm font-medium text-primary">University of Tech</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary px-4 py-3 text-white shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined">feedback</span>
+<span class="font-medium">My Complaints</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-medium">New Complaint</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium">History</span>
+</a>
+<div class="my-4 border-t border-primary/10"></div>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-rose-500 transition-colors hover:bg-rose-50" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Sign Out</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-8">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100">My Complaints</h1>
+<p class="mt-1 text-slate-500">Track and manage your submitted grievances</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 font-bold text-white shadow-lg shadow-primary/25 transition-transform hover:scale-[1.02] active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        New Complaint
+                    </button>
+</div>
+<!-- Filter Tabs -->
+<div class="mb-6 flex flex-wrap gap-2">
+<button class="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white">All (12)</button>
+<button class="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-slate-600 shadow-sm transition-colors hover:bg-primary/5 dark:bg-slate-800 dark:text-slate-300">Pending</button>
+<button class="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-slate-600 shadow-sm transition-colors hover:bg-primary/5 dark:bg-slate-800 dark:text-slate-300">In Progress</button>
+<button class="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-slate-600 shadow-sm transition-colors hover:bg-primary/5 dark:bg-slate-800 dark:text-slate-300">Resolved</button>
+</div>
+<!-- Complaints Grid -->
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+<!-- Complaint Card 1 (Pending) -->
+<div class="group flex flex-col items-stretch overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition-all hover:shadow-md dark:bg-background-dark/50 sm:flex-row">
+<div class="relative h-48 w-full shrink-0 sm:h-auto sm:w-48">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Photo showing poor wifi router in library" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCy8gDinYrUz1unSSRh-9rL-rVFVX9EG1h_EcMAnWanx5wy-haB2boO54zZ2Ww1FzZ5uAIASOscKNnTN6gvIHkVIrfFCu6x7ggmtHm6nuoGmB8SRWWvhPEXfOnGzVnPO8qieqjYLvVS7M9TUAWFlJ1SUt_W6HIskoao0oyi9zXgSt1oCcFKc543o_yIj5i8IjSwz0fisoURqJooF48dcXi4rih9RMpixri97e8AFHOQN7WDRHnKj9QFDyMMdp9uDSWcdUZjSVhSEQ');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent sm:hidden"></div>
+<div class="absolute bottom-3 left-3 flex sm:hidden">
+<span class="rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-500 backdrop-blur-md">Pending</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-2 hidden items-center justify-between sm:flex">
+<span class="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-500">Pending</span>
+<span class="text-xs text-slate-400">Oct 12, 2023</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-primary dark:text-slate-100">Poor WiFi connectivity in Block B Library</h3>
+<p class="mt-2 line-clamp-2 text-sm text-slate-500">The signal drops frequently near the study cubicles in the south wing of the library, making it difficult to access online journals.</p>
+<div class="mt-auto flex items-center justify-between pt-4">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+                                    2 Updates
+                                </div>
+<button class="rounded-lg bg-primary/10 px-4 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/20">
+                                    View Details
+                                </button>
+</div>
+</div>
+</div>
+<!-- Complaint Card 2 (In Progress) -->
+<div class="group flex flex-col items-stretch overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition-all hover:shadow-md dark:bg-background-dark/50 sm:flex-row">
+<div class="relative h-48 w-full shrink-0 sm:h-auto sm:w-48">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Classroom with broken projector setup" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDGZzvNkZgzCpKx9eGgMokUJS03GaY-CtNzNBTi6uMGWE_ipw_aD5TDSmKKbz2plascxGPqBIR-dT6KHZMtyBPkFIX4dGup18e-xfRjqkDyTSTtBgz8yLJN653xp6TpakhQk02arJyoAT6xcDKw4hEp1MwYMXijPibQETd3fdTAQi72ghQYbP4NPXUBLjODWAauhZR6WJSccnZZYjW5dkYb5GphLpbZOwaZ5Mwd9M_mm0pl3ZgmAxGTG3bnK0Upa9JsZF2Wf9VvgA');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent sm:hidden"></div>
+<div class="absolute bottom-3 left-3 flex sm:hidden">
+<span class="rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary backdrop-blur-md">In Progress</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-2 hidden items-center justify-between sm:flex">
+<span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">In Progress</span>
+<span class="text-xs text-slate-400">Oct 08, 2023</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-primary dark:text-slate-100">Faulty Projector in Hall 402</h3>
+<p class="mt-2 line-clamp-2 text-sm text-slate-500">The projector display is distorted and has a yellow tint. Multiple professors have reported this during lectures.</p>
+<div class="mt-auto flex items-center justify-between pt-4">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">chat_bubble</span>
+                                    5 Updates
+                                </div>
+<button class="rounded-lg bg-primary/10 px-4 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/20">
+                                    View Details
+                                </button>
+</div>
+</div>
+</div>
+<!-- Complaint Card 3 (Resolved) -->
+<div class="group flex flex-col items-stretch overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition-all hover:shadow-md dark:bg-background-dark/50 sm:flex-row">
+<div class="relative h-48 w-full shrink-0 sm:h-auto sm:w-48">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Canteen food menu board" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByJjCayuPSmgwJLDT2c-WHPih6Fcyoayvhuohl3xRcZHAcQPnUhYmKmBexwiPzZtJCRTcKpdNdpDACa2zZLeOeqQsXgDD6sSjpahwQwhfJ4Mp5gcUMT5Izp3CLCsrSg_tb0HMRORGy7DxeB1D275jZ_3dGrRZyEIjvIAphjeDSXh6FmpQIb6Tzf7U9UXSjygB2i2s6pQmhqhNzqtl0nPaQAEVTw7LlD8UUqwdA0P9skvceHl1ZyJottKWVZVHBp7KoSI-TwGEboA');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent sm:hidden"></div>
+<div class="absolute bottom-3 left-3 flex sm:hidden">
+<span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-500 backdrop-blur-md">Resolved</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-2 hidden items-center justify-between sm:flex">
+<span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-500">Resolved</span>
+<span class="text-xs text-slate-400">Sep 28, 2023</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-primary dark:text-slate-100">Cafeteria Menu Variety</h3>
+<p class="mt-2 line-clamp-2 text-sm text-slate-500">Request for more vegetarian and healthy snack options in the main student cafeteria during afternoon hours.</p>
+<div class="mt-auto flex items-center justify-between pt-4">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                    Finalized
+                                </div>
+<button class="rounded-lg bg-primary/10 px-4 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/20">
+                                    View History
+                                </button>
+</div>
+</div>
+</div>
+<!-- New Complaint Quick Card -->
+<div class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 p-8 transition-colors hover:bg-primary/10">
+<div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Have a new issue?</h3>
+<p class="mb-6 text-center text-sm text-slate-500">Submit a new grievance to the administration</p>
+<button class="rounded-lg bg-primary px-8 py-2 text-sm font-bold text-white shadow-lg shadow-primary/20">
+                            Submit Now
+                        </button>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-12 flex items-center justify-center">
+<button class="flex items-center gap-2 text-sm font-bold text-slate-500 transition-colors hover:text-primary">
+                        Load More Complaints
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</main>
+</div>
+</div>
+</body></html>
